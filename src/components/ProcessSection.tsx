@@ -1,30 +1,34 @@
 import { ClipboardList, Cpu, CheckCircle2 } from "lucide-react";
-
-const steps = [
-  {
-    number: "01",
-    icon: ClipboardList,
-    title: "Submit Details via Secure Form",
-    subtitle: "Define Scope",
-    description: "You provide the issue details, affected URLs, and desired outcomes through a structured intake form. This ensures clarity and eliminates miscommunication from the start.",
-  },
-  {
-    number: "02",
-    icon: Cpu,
-    title: "AI-Assisted Remediation & Vetting",
-    subtitle: "Execution",
-    description: "I leverage advanced AI tools to rapidly identify root causes and generate solution candidates. Every line of code is then manually reviewed, tested, and validated by me—a human professional.",
-  },
-  {
-    number: "03",
-    icon: CheckCircle2,
-    title: "Verified Deployment & Guarantee",
-    subtitle: "Delivery",
-    description: "You receive clean, documented code with clear deployment instructions. I verify the fix in your environment and stand behind my work with a quality guarantee.",
-  },
-];
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const ProcessSection = () => {
+  const { data } = useSiteContent();
+  const content = data?.map || {};
+
+  const steps = [
+    {
+      number: "01",
+      icon: ClipboardList,
+      title: content.step_1_title || "Submit Details via Secure Form",
+      subtitle: content.step_1_subtitle || "Define Scope",
+      description: content.step_1_description || "You provide the issue details, affected URLs, and desired outcomes through a structured intake form. This ensures clarity and eliminates miscommunication from the start.",
+    },
+    {
+      number: "02",
+      icon: Cpu,
+      title: content.step_2_title || "AI-Assisted Remediation & Vetting",
+      subtitle: content.step_2_subtitle || "Execution",
+      description: content.step_2_description || "I leverage advanced AI tools to rapidly identify root causes and generate solution candidates. Every line of code is then manually reviewed, tested, and validated by me—a human professional.",
+    },
+    {
+      number: "03",
+      icon: CheckCircle2,
+      title: content.step_3_title || "Verified Deployment & Guarantee",
+      subtitle: content.step_3_subtitle || "Delivery",
+      description: content.step_3_description || "You receive clean, documented code with clear deployment instructions. I verify the fix in your environment and stand behind my work with a quality guarantee.",
+    },
+  ];
+
   return (
     <section id="process" className="py-24 px-4 bg-secondary/30">
       <div className="max-w-5xl mx-auto">
@@ -34,11 +38,13 @@ const ProcessSection = () => {
             The Professional Process
           </span>
           <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-            From Problem to{" "}
-            <span className="text-gradient">Solution</span>
+            {content.process_title || "From Problem to"}{" "}
+            <span className="text-gradient">
+              {content.process_title_highlight || "Solution"}
+            </span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            A structured, transparent process that delivers reliable results every time.
+            {content.process_subtitle || "A structured, transparent process that delivers reliable results every time."}
           </p>
         </div>
 
