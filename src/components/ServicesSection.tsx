@@ -1,28 +1,32 @@
 import { Monitor, Gauge, Accessibility } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const services = [
-  {
-    icon: Monitor,
-    title: "Responsive & Cross-Browser Remediation",
-    description: "Your website breaks on mobile? Display issues on Safari or Firefox? I diagnose and fix layout bugs, rendering inconsistencies, and device-specific failures with precision.",
-    features: ["Layout bug fixes", "Browser compatibility", "Device-specific testing", "Real device verification"],
-  },
-  {
-    icon: Gauge,
-    title: "Core Web Vitals Optimization",
-    description: "Slow loading times hurt conversions and SEO rankings. I optimize your frontend code to improve LCP, FID, and CLS—delivering measurable performance gains.",
-    features: ["Largest Contentful Paint (LCP)", "First Input Delay (FID)", "Cumulative Layout Shift (CLS)", "SEO performance boost"],
-  },
-  {
-    icon: Accessibility,
-    title: "WCAG AA Accessibility Fixes",
-    description: "Accessibility isn't optional—it's a legal and ethical requirement. I remediate your code to meet WCAG 2.1 Level AA standards for full compliance.",
-    features: ["Keyboard navigation", "ARIA attributes", "Color contrast fixes", "Screen reader compatibility"],
-  },
-];
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const ServicesSection = () => {
+  const { data } = useSiteContent();
+  const content = data?.map || {};
+
+  const services = [
+    {
+      icon: Monitor,
+      title: content.service_1_title || "Responsive & Cross-Browser Remediation",
+      description: content.service_1_description || "Your website breaks on mobile? Display issues on Safari or Firefox? I diagnose and fix layout bugs, rendering inconsistencies, and device-specific failures with precision.",
+      features: ["Layout bug fixes", "Browser compatibility", "Device-specific testing", "Real device verification"],
+    },
+    {
+      icon: Gauge,
+      title: content.service_2_title || "Core Web Vitals Optimization",
+      description: content.service_2_description || "Slow loading times hurt conversions and SEO rankings. I optimize your frontend code to improve LCP, FID, and CLS—delivering measurable performance gains.",
+      features: ["Largest Contentful Paint (LCP)", "First Input Delay (FID)", "Cumulative Layout Shift (CLS)", "SEO performance boost"],
+    },
+    {
+      icon: Accessibility,
+      title: content.service_3_title || "WCAG AA Accessibility Fixes",
+      description: content.service_3_description || "Accessibility isn't optional—it's a legal and ethical requirement. I remediate your code to meet WCAG 2.1 Level AA standards for full compliance.",
+      features: ["Keyboard navigation", "ARIA attributes", "Color contrast fixes", "Screen reader compatibility"],
+    },
+  ];
+
   return (
     <section id="services" className="py-24 px-4 bg-background">
       <div className="max-w-6xl mx-auto">
@@ -32,11 +36,13 @@ const ServicesSection = () => {
             Core Specializations
           </span>
           <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-            Expert Solutions for Your{" "}
-            <span className="text-gradient">Code Problems</span>
+            {content.services_title || "Expert Solutions for Your"}{" "}
+            <span className="text-gradient">
+              {content.services_title_highlight || "Code Problems"}
+            </span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Every fix is tested across real devices and browsers to ensure flawless performance.
+            {content.services_subtitle || "Every fix is tested across real devices and browsers to ensure flawless performance."}
           </p>
         </div>
 
@@ -79,8 +85,10 @@ const ServicesSection = () => {
 
         {/* CTA */}
         <div className="text-center mt-12">
-          <Button variant="cta" size="lg">
-            Start Your Fix Now
+          <Button variant="cta" size="lg" asChild>
+            <a href={content.contact_intake_form || "#contact"}>
+              {content.hero_cta_primary || "Start Your Fix Now"}
+            </a>
           </Button>
         </div>
       </div>

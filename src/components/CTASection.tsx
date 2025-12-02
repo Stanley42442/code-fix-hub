@@ -1,7 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Mail, MessageCircle, ExternalLink } from "lucide-react";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const CTASection = () => {
+  const { data } = useSiteContent();
+  const content = data?.map || {};
+
   return (
     <section id="contact" className="py-24 px-4 bg-background relative overflow-hidden">
       {/* Background elements */}
@@ -13,37 +17,41 @@ const CTASection = () => {
         {/* Main CTA card */}
         <div className="text-center p-8 sm:p-12 rounded-3xl bg-gradient-card border border-border shadow-elevated">
           <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-            Ready to Fix It{" "}
-            <span className="text-gradient">Right?</span>
+            {content.cta_title || "Ready to Fix It"}{" "}
+            <span className="text-gradient">
+              {content.cta_title_highlight || "Right?"}
+            </span>
           </h2>
           <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
-            Stop wasting time on unreliable fixes. Start with a clear scope, get vetted solutions, and deploy with confidence.
+            {content.cta_description || "Stop wasting time on unreliable fixes. Start with a clear scope, get vetted solutions, and deploy with confidence."}
           </p>
 
           {/* Primary CTA */}
-          <Button variant="hero" size="xl" className="mb-8 animate-pulse-glow">
-            Get Started Today
-            <ArrowRight className="w-5 h-5" />
+          <Button variant="hero" size="xl" className="mb-8 animate-pulse-glow" asChild>
+            <a href={content.contact_intake_form || "#"}>
+              {content.cta_button || "Get Started Today"}
+              <ArrowRight className="w-5 h-5" />
+            </a>
           </Button>
 
           {/* Contact options */}
           <div className="flex flex-wrap justify-center gap-4 pt-6 border-t border-border">
             <a
-              href="#"
+              href={content.contact_email || "#"}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors text-sm font-medium"
             >
               <Mail className="w-4 h-4 text-primary" />
               <span>Email</span>
             </a>
             <a
-              href="#"
+              href={content.contact_whatsapp || "#"}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors text-sm font-medium"
             >
               <MessageCircle className="w-4 h-4 text-primary" />
               <span>WhatsApp</span>
             </a>
             <a
-              href="#"
+              href={content.contact_fiverr || "#"}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary hover:bg-secondary/80 transition-colors text-sm font-medium"
             >
               <ExternalLink className="w-4 h-4 text-primary" />

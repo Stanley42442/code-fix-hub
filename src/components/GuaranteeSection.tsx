@@ -1,6 +1,10 @@
 import { Shield, Zap, Eye } from "lucide-react";
+import { useSiteContent } from "@/hooks/useSiteContent";
 
 const GuaranteeSection = () => {
+  const { data } = useSiteContent();
+  const content = data?.map || {};
+
   return (
     <section id="guarantee" className="py-24 px-4 bg-background">
       <div className="max-w-4xl mx-auto">
@@ -16,13 +20,15 @@ const GuaranteeSection = () => {
                 <Shield className="w-8 h-8 text-primary" />
               </div>
               <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
-                Trust &{" "}
-                <span className="text-gradient">Guarantee</span>
+                {content.guarantee_title || "Trust &"}{" "}
+                <span className="text-gradient">
+                  {content.guarantee_title_highlight || "Guarantee"}
+                </span>
               </h2>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                Speed matters, but <strong className="text-foreground">quality is non-negotiable</strong>. 
-                I combine the efficiency of modern AI-assisted workflows with the judgment and accountability 
-                that only a seasoned developer can provide.
+                {content.guarantee_description?.split("quality is non-negotiable")[0] || "Speed matters, but "}
+                <strong className="text-foreground">quality is non-negotiable</strong>
+                {content.guarantee_description?.split("quality is non-negotiable")[1] || ". I combine the efficiency of modern AI-assisted workflows with the judgment and accountability that only a seasoned developer can provide."}
               </p>
             </div>
 
@@ -33,7 +39,9 @@ const GuaranteeSection = () => {
                   <Zap className="w-5 h-5 text-primary" />
                 </div>
                 <p className="text-sm sm:text-base text-foreground leading-relaxed">
-                  <strong>All AI-generated code and suggestions are thoroughly reviewed and integrated by a human professional</strong> to ensure stability, compatibility, and real-world performance.
+                  <strong>
+                    {content.guarantee_highlight || "All AI-generated code and suggestions are thoroughly reviewed and integrated by a human professional to ensure stability, compatibility, and real-world performance."}
+                  </strong>
                 </p>
               </div>
             </div>
