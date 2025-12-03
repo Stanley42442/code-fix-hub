@@ -44,6 +44,42 @@ export type Database = {
         }
         Relationships: []
       }
+      testimonials: {
+        Row: {
+          author_name: string
+          author_title: string
+          category: string
+          created_at: string
+          display_order: number
+          icon: string
+          id: string
+          quote: string
+          updated_at: string
+        }
+        Insert: {
+          author_name: string
+          author_title: string
+          category: string
+          created_at?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          quote: string
+          updated_at?: string
+        }
+        Update: {
+          author_name?: string
+          author_title?: string
+          category?: string
+          created_at?: string
+          display_order?: number
+          icon?: string
+          id?: string
+          quote?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string

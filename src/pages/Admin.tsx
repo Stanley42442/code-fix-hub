@@ -8,6 +8,68 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSiteContent, useUpdateSiteContent, SiteContent } from "@/hooks/useSiteContent";
 import { toast } from "@/hooks/use-toast";
 import { Code2, LogOut, Save, ArrowLeft, Loader2, AlertCircle } from "lucide-react";
+import TestimonialsEditor from "@/components/admin/TestimonialsEditor";
+
+// Define field order for each section
+const sectionFieldOrder: Record<string, string[]> = {
+  hero: [
+    "hero_badge",
+    "hero_title_1",
+    "hero_title_2",
+    "hero_description",
+    "hero_cta_primary",
+    "hero_cta_secondary",
+    "hero_trust_1",
+    "hero_trust_2",
+    "hero_trust_3",
+  ],
+  services: [
+    "services_title",
+    "services_title_highlight",
+    "services_subtitle",
+    "service_1_title",
+    "service_1_description",
+    "service_1_features",
+    "service_2_title",
+    "service_2_description",
+    "service_2_features",
+    "service_3_title",
+    "service_3_description",
+    "service_3_features",
+  ],
+  process: [
+    "process_title",
+    "process_title_highlight",
+    "process_subtitle",
+    "step_1_title",
+    "step_1_subtitle",
+    "step_1_description",
+    "step_2_title",
+    "step_2_subtitle",
+    "step_2_description",
+    "step_3_title",
+    "step_3_subtitle",
+    "step_3_description",
+  ],
+  guarantee: [
+    "guarantee_title",
+    "guarantee_title_highlight",
+    "guarantee_description",
+    "guarantee_highlight",
+  ],
+  cta: [
+    "cta_title",
+    "cta_title_highlight",
+    "cta_description",
+    "cta_button",
+  ],
+  contact: [
+    "contact_email",
+    "contact_whatsapp",
+    "contact_fiverr",
+    "contact_intake_form",
+  ],
+};
 
 const Admin = () => {
   const { user, loading: authLoading, isAdmin, signOut } = useAuth();
@@ -87,11 +149,27 @@ const Admin = () => {
     { id: "guarantee", label: "Guarantee" },
     { id: "cta", label: "CTA Section" },
     { id: "contact", label: "Contact Links" },
+    { id: "testimonials", label: "Testimonials" },
   ];
 
-  const filteredContent = contentData?.items?.filter(
-    (item) => item.section === activeSection
-  );
+  // Get ordered content for the active section
+  const getOrderedContent = () => {
+    if (!contentData?.items) return [];
+    
+    const sectionItems = contentData.items.filter((item) => item.section === activeSection);
+    const fieldOrder = sectionFieldOrder[activeSection];
+    
+    if (!fieldOrder) return sectionItems;
+    
+    return fieldOrder
+      .map((key) => sectionItems.find((item) => item.key === key))
+      .filter((item): item is SiteContent => item !== undefined);
+  };
+
+  const orderedContent = getOrderedContent();
+
+  // Check if field is a features field (pipe-separated list)
+  const isFeaturesField = (key: string) => key.includes("_features");
 
   if (authLoading || contentLoading) {
     return (
@@ -175,66 +253,77 @@ const Admin = () => {
               <h1 className="text-2xl font-display font-bold">
                 Edit {sections.find((s) => s.id === activeSection)?.label}
               </h1>
-              <Button variant="cta" onClick={handleSaveAll}>
-                <Save className="w-4 h-4 mr-2" />
-                Save All Changes
-              </Button>
+              {activeSection !== "testimonials" && (
+                <Button variant="cta" onClick={handleSaveAll}>
+                  <Save className="w-4 h-4 mr-2" />
+                  Save All Changes
+                </Button>
+              )}
             </div>
 
-            <div className="space-y-6">
-              {filteredContent?.map((item) => (
-                <div
-                  key={item.key}
-                  className="p-6 rounded-xl bg-card border border-border"
-                >
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div>
-                      <Label className="text-sm font-semibold">
-                        {item.label || item.key}
-                      </Label>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        Key: {item.key}
-                      </p>
+            {activeSection === "testimonials" ? (
+              <TestimonialsEditor />
+            ) : (
+              <div className="space-y-6">
+                {orderedContent.map((item) => (
+                  <div
+                    key={item.key}
+                    className="p-6 rounded-xl bg-card border border-border"
+                  >
+                    <div className="flex items-start justify-between gap-4 mb-4">
+                      <div>
+                        <Label className="text-sm font-semibold">
+                          {item.label || item.key}
+                        </Label>
+                        <p className="text-xs text-muted-foreground mt-1">
+                          Key: {item.key}
+                        </p>
+                        {isFeaturesField(item.key) && (
+                          <p className="text-xs text-primary mt-1">
+                            Separate features with | (pipe character)
+                          </p>
+                        )}
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleSave(item.key)}
+                        disabled={
+                          updateContent.isPending ||
+                          editedContent[item.key] === item.value
+                        }
+                      >
+                        <Save className="w-3 h-3 mr-1" />
+                        Save
+                      </Button>
                     </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleSave(item.key)}
-                      disabled={
-                        updateContent.isPending ||
-                        editedContent[item.key] === item.value
-                      }
-                    >
-                      <Save className="w-3 h-3 mr-1" />
-                      Save
-                    </Button>
+                    {item.value.length > 100 || isFeaturesField(item.key) ? (
+                      <Textarea
+                        value={editedContent[item.key] || ""}
+                        onChange={(e) =>
+                          setEditedContent({
+                            ...editedContent,
+                            [item.key]: e.target.value,
+                          })
+                        }
+                        className="bg-secondary border-border min-h-[120px]"
+                      />
+                    ) : (
+                      <Input
+                        value={editedContent[item.key] || ""}
+                        onChange={(e) =>
+                          setEditedContent({
+                            ...editedContent,
+                            [item.key]: e.target.value,
+                          })
+                        }
+                        className="bg-secondary border-border"
+                      />
+                    )}
                   </div>
-                  {item.value.length > 100 ? (
-                    <Textarea
-                      value={editedContent[item.key] || ""}
-                      onChange={(e) =>
-                        setEditedContent({
-                          ...editedContent,
-                          [item.key]: e.target.value,
-                        })
-                      }
-                      className="bg-secondary border-border min-h-[120px]"
-                    />
-                  ) : (
-                    <Input
-                      value={editedContent[item.key] || ""}
-                      onChange={(e) =>
-                        setEditedContent({
-                          ...editedContent,
-                          [item.key]: e.target.value,
-                        })
-                      }
-                      className="bg-secondary border-border"
-                    />
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </main>
         </div>
       </div>
