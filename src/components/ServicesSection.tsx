@@ -6,24 +6,30 @@ const ServicesSection = () => {
   const { data } = useSiteContent();
   const content = data?.map || {};
 
+  // Helper to parse pipe-separated features
+  const parseFeatures = (featuresStr: string | undefined, defaults: string[]) => {
+    if (!featuresStr) return defaults;
+    return featuresStr.split("|").map((f) => f.trim()).filter(Boolean);
+  };
+
   const services = [
     {
       icon: Monitor,
       title: content.service_1_title || "Responsive & Cross-Browser Remediation",
       description: content.service_1_description || "Your website breaks on mobile? Display issues on Safari or Firefox? I diagnose and fix layout bugs, rendering inconsistencies, and device-specific failures with precision.",
-      features: ["Layout bug fixes", "Browser compatibility", "Device-specific testing", "Real device verification"],
+      features: parseFeatures(content.service_1_features, ["Layout bug fixes", "Browser compatibility", "Device-specific testing", "Real device verification"]),
     },
     {
       icon: Gauge,
       title: content.service_2_title || "Core Web Vitals Optimization",
       description: content.service_2_description || "Slow loading times hurt conversions and SEO rankings. I optimize your frontend code to improve LCP, FID, and CLS—delivering measurable performance gains.",
-      features: ["Largest Contentful Paint (LCP)", "First Input Delay (FID)", "Cumulative Layout Shift (CLS)", "SEO performance boost"],
+      features: parseFeatures(content.service_2_features, ["Largest Contentful Paint (LCP)", "First Input Delay (FID)", "Cumulative Layout Shift (CLS)", "SEO performance boost"]),
     },
     {
       icon: Accessibility,
       title: content.service_3_title || "WCAG AA Accessibility Fixes",
       description: content.service_3_description || "Accessibility isn't optional—it's a legal and ethical requirement. I remediate your code to meet WCAG 2.1 Level AA standards for full compliance.",
-      features: ["Keyboard navigation", "ARIA attributes", "Color contrast fixes", "Screen reader compatibility"],
+      features: parseFeatures(content.service_3_features, ["Keyboard navigation", "ARIA attributes", "Color contrast fixes", "Screen reader compatibility"]),
     },
   ];
 
