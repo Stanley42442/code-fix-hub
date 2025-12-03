@@ -14,11 +14,10 @@ const authSchema = z.object({
 });
 
 const Auth = () => {
-  const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const { user, signIn, signUp } = useAuth();
+  const { user, signIn } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -44,46 +43,21 @@ const Auth = () => {
     }
 
     try {
-      if (isLogin) {
-        const { error } = await signIn(email, password);
-        if (error) {
-          toast({
-            title: "Login Failed",
-            description: error.message === "Invalid login credentials" 
-              ? "Invalid email or password. Please try again."
-              : error.message,
-            variant: "destructive",
-          });
-        } else {
-          toast({
-            title: "Welcome back!",
-            description: "Successfully logged in.",
-          });
-          navigate("/admin");
-        }
+      const { error } = await signIn(email, password);
+      if (error) {
+        toast({
+          title: "Login Failed",
+          description: error.message === "Invalid login credentials" 
+            ? "Invalid email or password. Please try again."
+            : error.message,
+          variant: "destructive",
+        });
       } else {
-        const { error } = await signUp(email, password);
-        if (error) {
-          if (error.message.includes("already registered")) {
-            toast({
-              title: "Account Exists",
-              description: "This email is already registered. Please sign in instead.",
-              variant: "destructive",
-            });
-          } else {
-            toast({
-              title: "Sign Up Failed",
-              description: error.message,
-              variant: "destructive",
-            });
-          }
-        } else {
-          toast({
-            title: "Account Created",
-            description: "Your account has been created. You can now sign in.",
-          });
-          setIsLogin(true);
-        }
+        toast({
+          title: "Welcome back!",
+          description: "Successfully logged in.",
+        });
+        navigate("/admin");
       }
     } catch (err) {
       toast({
@@ -120,12 +94,10 @@ const Auth = () => {
 
           {/* Title */}
           <h1 className="text-2xl font-display font-bold text-center mb-2">
-            {isLogin ? "Admin Login" : "Create Account"}
+            Admin Login
           </h1>
           <p className="text-sm text-muted-foreground text-center mb-8">
-            {isLogin
-              ? "Sign in to access the admin panel"
-              : "Create an account to get started"}
+            Sign in to access the admin panel
           </p>
 
           {/* Form */}
@@ -162,26 +134,14 @@ const Auth = () => {
               className="w-full"
               disabled={isLoading}
             >
-              {isLoading
-                ? "Please wait..."
-                : isLogin
-                ? "Sign In"
-                : "Create Account"}
+              {isLoading ? "Please wait..." : "Sign In"}
             </Button>
           </form>
 
-          {/* Toggle */}
-          <div className="mt-6 text-center">
-            <button
-              type="button"
-              onClick={() => setIsLogin(!isLogin)}
-              className="text-sm text-muted-foreground hover:text-primary transition-colors"
-            >
-              {isLogin
-                ? "Don't have an account? Sign up"
-                : "Already have an account? Sign in"}
-            </button>
-          </div>
+          {/* Info text */}
+          <p className="mt-6 text-xs text-muted-foreground text-center">
+            Admin access is granted manually by the site administrator.
+          </p>
         </div>
       </div>
     </div>
