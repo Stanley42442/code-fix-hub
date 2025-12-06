@@ -1,4 +1,4 @@
-import { Monitor, Gauge, Accessibility } from "lucide-react";
+import { Monitor, Gauge, Accessibility, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSiteContent } from "@/hooks/useSiteContent";
 
@@ -20,6 +20,13 @@ const ServicesSection = () => {
       features: parseFeatures(content.service_1_features, ["Layout bug fixes", "Browser compatibility", "Device-specific testing", "Real device verification"]),
       ctaText: content.service_1_cta_text || "Get Responsive Fix",
       ctaLink: content.service_1_cta_link || "#contact",
+      beforeAfter: {
+        beforeLabel: "Before",
+        afterLabel: "After",
+        beforeMetric: "Broken on 3 browsers",
+        afterMetric: "Works on all devices",
+        metricType: "compatibility",
+      },
     },
     {
       icon: Gauge,
@@ -28,6 +35,13 @@ const ServicesSection = () => {
       features: parseFeatures(content.service_2_features, ["Largest Contentful Paint (LCP)", "First Input Delay (FID)", "Cumulative Layout Shift (CLS)", "SEO performance boost"]),
       ctaText: content.service_2_cta_text || "Optimize My Site",
       ctaLink: content.service_2_cta_link || "#contact",
+      beforeAfter: {
+        beforeLabel: "Before",
+        afterLabel: "After",
+        beforeMetric: "Score: 34",
+        afterMetric: "Score: 96",
+        metricType: "performance",
+      },
     },
     {
       icon: Accessibility,
@@ -36,6 +50,13 @@ const ServicesSection = () => {
       features: parseFeatures(content.service_3_features, ["Keyboard navigation", "ARIA attributes", "Color contrast fixes", "Screen reader compatibility"]),
       ctaText: content.service_3_cta_text || "Fix Accessibility",
       ctaLink: content.service_3_cta_link || "#contact",
+      beforeAfter: {
+        beforeLabel: "Before",
+        afterLabel: "After",
+        beforeMetric: "12 violations",
+        afterMetric: "WCAG AA Pass",
+        metricType: "accessibility",
+      },
     },
   ];
 
@@ -80,7 +101,7 @@ const ServicesSection = () => {
               </p>
 
               {/* Features list */}
-              <ul className="space-y-2 mb-6">
+              <ul className="space-y-2 mb-4">
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2 text-sm">
                     <div className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -88,6 +109,38 @@ const ServicesSection = () => {
                   </li>
                 ))}
               </ul>
+
+              {/* Before/After Visual Proof */}
+              <div className="mb-6 p-3 rounded-xl bg-background/50 border border-border/50">
+                <div className="flex items-center justify-between gap-2">
+                  {/* Before */}
+                  <div className="flex-1 text-center">
+                    <span className="text-xs text-muted-foreground uppercase tracking-wider block mb-1">
+                      {service.beforeAfter.beforeLabel}
+                    </span>
+                    <div className="py-2 px-3 rounded-lg bg-destructive/10 border border-destructive/20">
+                      <span className="text-xs font-semibold text-destructive">
+                        {service.beforeAfter.beforeMetric}
+                      </span>
+                    </div>
+                  </div>
+                  
+                  {/* Arrow */}
+                  <ArrowRight className="w-4 h-4 text-primary shrink-0" />
+                  
+                  {/* After */}
+                  <div className="flex-1 text-center">
+                    <span className="text-xs text-muted-foreground uppercase tracking-wider block mb-1">
+                      {service.beforeAfter.afterLabel}
+                    </span>
+                    <div className="py-2 px-3 rounded-lg bg-primary/10 border border-primary/20">
+                      <span className="text-xs font-semibold text-primary">
+                        {service.beforeAfter.afterMetric}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               {/* Individual CTA Button */}
               <Button variant="outline" size="sm" className="w-full" asChild>
