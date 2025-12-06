@@ -28,7 +28,7 @@ const CTASection = () => {
 
           {/* Primary CTA */}
           <Button variant="hero" size="xl" className="mb-8 animate-pulse-glow" asChild>
-            <a href={content.contact_intake_form || "#"}>
+            <a href={content.cta_button_link || "#contact"}>
               {content.cta_button || "Get Started Today"}
               <ArrowRight className="w-5 h-5" />
             </a>

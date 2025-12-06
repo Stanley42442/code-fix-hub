@@ -40,13 +40,13 @@ const HeroSection = () => {
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in-up animation-delay-300">
           <Button variant="hero" size="xl" className="w-full sm:w-auto" asChild>
-            <a href={content.contact_intake_form || "#contact"}>
+            <a href={content.hero_cta_primary_link || "#contact"}>
               {content.hero_cta_primary || "Start Your Fix Now"}
               <ArrowRight className="w-5 h-5" />
             </a>
           </Button>
           <Button variant="outlineGlow" size="xl" className="w-full sm:w-auto" asChild>
-            <a href="#services">
+            <a href={content.hero_cta_secondary_link || "#services"}>
               {content.hero_cta_secondary || "View Services"}
             </a>
           </Button>
