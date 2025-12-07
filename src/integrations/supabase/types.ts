@@ -22,7 +22,9 @@ export type Database = {
           before_image: string | null
           before_label: string
           before_metric: string | null
+          best_for: string | null
           created_at: string
+          description: string | null
           display_order: number
           id: string
           service_key: string
@@ -35,7 +37,9 @@ export type Database = {
           before_image?: string | null
           before_label?: string
           before_metric?: string | null
+          best_for?: string | null
           created_at?: string
+          description?: string | null
           display_order?: number
           id?: string
           service_key: string
@@ -48,7 +52,9 @@ export type Database = {
           before_image?: string | null
           before_label?: string
           before_metric?: string | null
+          best_for?: string | null
           created_at?: string
+          description?: string | null
           display_order?: number
           id?: string
           service_key?: string

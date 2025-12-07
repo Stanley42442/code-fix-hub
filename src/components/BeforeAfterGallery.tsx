@@ -51,45 +51,41 @@ export const BeforeAfterGallery = ({ examples }: BeforeAfterGalleryProps) => {
           {examples.map((example, index) => (
             <div
               key={example.id}
-              className="flex-shrink-0 w-48 p-3 rounded-xl bg-background/50 border border-border/50 cursor-pointer hover:border-primary/50 transition-colors"
+              className="flex-shrink-0 w-56 p-3 rounded-xl bg-background/50 border border-border/50 cursor-pointer hover:border-primary/50 transition-colors"
               onClick={() => openLightbox(index)}
             >
               {/* Images row */}
               <div className="flex items-center gap-2 mb-2">
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <img
                     src={example.before_image || "/placeholder.svg"}
                     alt={`Before: ${example.before_metric}`}
-                    className="w-full h-12 object-cover rounded border border-destructive/20"
+                    className="w-full h-14 object-cover rounded border border-destructive/20"
                   />
+                  <div className="mt-1 text-center">
+                    <span className="text-[9px] text-muted-foreground uppercase tracking-wider block truncate">
+                      {example.before_label}
+                    </span>
+                    <span className="text-[10px] font-semibold text-destructive block truncate" title={example.before_metric || ""}>
+                      {example.before_metric}
+                    </span>
+                  </div>
                 </div>
                 <ArrowRight className="w-3 h-3 text-primary shrink-0" />
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <img
                     src={example.after_image || "/placeholder.svg"}
                     alt={`After: ${example.after_metric}`}
-                    className="w-full h-12 object-cover rounded border border-primary/20"
+                    className="w-full h-14 object-cover rounded border border-primary/20"
                   />
-                </div>
-              </div>
-              
-              {/* Metrics row */}
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex-1 text-center">
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">
-                    {example.before_label}
-                  </span>
-                  <span className="text-[10px] font-semibold text-destructive truncate block">
-                    {example.before_metric}
-                  </span>
-                </div>
-                <div className="flex-1 text-center">
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wider block">
-                    {example.after_label}
-                  </span>
-                  <span className="text-[10px] font-semibold text-primary truncate block">
-                    {example.after_metric}
-                  </span>
+                  <div className="mt-1 text-center">
+                    <span className="text-[9px] text-muted-foreground uppercase tracking-wider block truncate">
+                      {example.after_label}
+                    </span>
+                    <span className="text-[10px] font-semibold text-primary block truncate" title={example.after_metric || ""}>
+                      {example.after_metric}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

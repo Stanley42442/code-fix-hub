@@ -12,6 +12,8 @@ export interface BeforeAfterExample {
   before_image: string | null;
   after_image: string | null;
   display_order: number;
+  description: string | null;
+  best_for: string | null;
 }
 
 export const useBeforeAfterExamples = (serviceKey?: string) => {

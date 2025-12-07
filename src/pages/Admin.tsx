@@ -26,6 +26,15 @@ const sectionFieldOrder: Record<string, string[]> = {
     "hero_trust_2",
     "hero_trust_3",
   ],
+  about: [
+    "about_title",
+    "about_title_highlight",
+    "about_description",
+    "about_expertise_title",
+    "about_expertise_description",
+    "about_approach_title",
+    "about_approach_description",
+  ],
   services: [
     "services_title",
     "services_title_highlight",
@@ -156,6 +165,7 @@ const Admin = () => {
 
   const sections = [
     { id: "hero", label: "Hero Section" },
+    { id: "about", label: "About Section" },
     { id: "services", label: "Services" },
     { id: "before-after", label: "Before/After Examples" },
     { id: "process", label: "Process" },
