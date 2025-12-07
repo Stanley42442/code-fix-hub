@@ -9,6 +9,7 @@ import { useSiteContent, useUpdateSiteContent, SiteContent } from "@/hooks/useSi
 import { toast } from "@/hooks/use-toast";
 import { Code2, LogOut, Save, ArrowLeft, Loader2, AlertCircle } from "lucide-react";
 import TestimonialsEditor from "@/components/admin/TestimonialsEditor";
+import { BeforeAfterEditor } from "@/components/admin/BeforeAfterEditor";
 
 // Define field order for each section
 const sectionFieldOrder: Record<string, string[]> = {
@@ -156,6 +157,7 @@ const Admin = () => {
   const sections = [
     { id: "hero", label: "Hero Section" },
     { id: "services", label: "Services" },
+    { id: "before-after", label: "Before/After Examples" },
     { id: "process", label: "Process" },
     { id: "guarantee", label: "Guarantee" },
     { id: "cta", label: "CTA Section" },
@@ -264,7 +266,7 @@ const Admin = () => {
               <h1 className="text-2xl font-display font-bold">
                 Edit {sections.find((s) => s.id === activeSection)?.label}
               </h1>
-              {activeSection !== "testimonials" && (
+              {activeSection !== "testimonials" && activeSection !== "before-after" && (
                 <Button variant="cta" onClick={handleSaveAll}>
                   <Save className="w-4 h-4 mr-2" />
                   Save All Changes
@@ -274,6 +276,8 @@ const Admin = () => {
 
             {activeSection === "testimonials" ? (
               <TestimonialsEditor />
+            ) : activeSection === "before-after" ? (
+              <BeforeAfterEditor />
             ) : (
               <div className="space-y-6">
                 {orderedContent.map((item) => (
