@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      before_after_examples: {
+        Row: {
+          after_image: string | null
+          after_label: string
+          after_metric: string | null
+          before_image: string | null
+          before_label: string
+          before_metric: string | null
+          created_at: string
+          display_order: number
+          id: string
+          service_key: string
+          updated_at: string
+        }
+        Insert: {
+          after_image?: string | null
+          after_label?: string
+          after_metric?: string | null
+          before_image?: string | null
+          before_label?: string
+          before_metric?: string | null
+          created_at?: string
+          display_order?: number
+          id?: string
+          service_key: string
+          updated_at?: string
+        }
+        Update: {
+          after_image?: string | null
+          after_label?: string
+          after_metric?: string | null
+          before_image?: string | null
+          before_label?: string
+          before_metric?: string | null
+          created_at?: string
+          display_order?: number
+          id?: string
+          service_key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       site_content: {
         Row: {
           created_at: string
