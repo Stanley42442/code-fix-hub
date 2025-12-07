@@ -99,6 +99,21 @@ const ServicesSection = () => {
               </ul>
 
               {/* Before/After Visual Proof Gallery */}
+              {service.examples.length > 0 && (
+                <div className="mb-4">
+                  {service.examples[0]?.description && (
+                    <p className="text-xs text-muted-foreground mb-2">
+                      {service.examples[0].description}
+                    </p>
+                  )}
+                  {service.examples[0]?.best_for && (
+                    <p className="text-xs mb-3">
+                      <span className="text-primary font-medium">Best for:</span>{" "}
+                      <span className="text-muted-foreground">{service.examples[0].best_for}</span>
+                    </p>
+                  )}
+                </div>
+              )}
               <BeforeAfterGallery examples={service.examples} />
 
               {/* Individual CTA Button */}

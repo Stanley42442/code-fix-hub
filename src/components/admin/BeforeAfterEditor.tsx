@@ -41,6 +41,8 @@ export const BeforeAfterEditor = () => {
       before_image: "/placeholder.svg",
       after_image: "/placeholder.svg",
       display_order: maxOrder + 1,
+      description: null,
+      best_for: null,
     });
   };
 
@@ -86,6 +88,26 @@ export const BeforeAfterEditor = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
+                  {/* Description and Best For */}
+                  <div className="space-y-2">
+                    <Label className="text-xs">Description</Label>
+                    <Input
+                      value={example.description || ""}
+                      onChange={(e) => handleUpdate(example, "description", e.target.value)}
+                      placeholder="Brief description of this example"
+                      className="text-sm"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-xs">Best For</Label>
+                    <Input
+                      value={example.best_for || ""}
+                      onChange={(e) => handleUpdate(example, "best_for", e.target.value)}
+                      placeholder="Who is this service best for?"
+                      className="text-sm"
+                    />
+                  </div>
+
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label className="text-xs text-destructive">Before</Label>
