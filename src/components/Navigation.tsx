@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Code2, Settings } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
+import { Menu, X, Code2 } from "lucide-react";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { user, isAdmin } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -52,15 +50,6 @@ const Navigation = () => {
                 {link.label}
               </a>
             ))}
-            {isAdmin && (
-              <a
-                href="/admin"
-                className="text-sm font-medium text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
-              >
-                <Settings className="w-4 h-4" />
-                Admin
-              </a>
-            )}
             <Button variant="cta" size="sm" asChild>
               <a href="#contact">Start Fix</a>
             </Button>
@@ -93,16 +82,6 @@ const Navigation = () => {
                   {link.label}
                 </a>
               ))}
-              {isAdmin && (
-                <a
-                  href="/admin"
-                  className="px-4 py-3 rounded-lg text-sm font-medium text-primary hover:bg-secondary transition-colors flex items-center gap-2"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <Settings className="w-4 h-4" />
-                  Admin Panel
-                </a>
-              )}
               <div className="pt-2 px-4">
                 <Button variant="cta" className="w-full" asChild>
                   <a href="#contact">Start Fix</a>
