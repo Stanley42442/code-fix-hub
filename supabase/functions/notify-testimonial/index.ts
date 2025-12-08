@@ -36,7 +36,7 @@ const handler = async (req: Request): Promise<Response> => {
       },
       body: JSON.stringify({
         from: "Testimonials <onboarding@resend.dev>",
-        to: ["delivered@resend.dev"], // Replace with your actual email
+        to: [Deno.env.get("ADMIN_EMAIL") || "delivered@resend.dev"],
         subject: `New Testimonial Submitted - ${testimonial.rating}/5 Stars`,
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">

@@ -243,6 +243,8 @@ const SortableTestimonial = ({
   );
 };
 
+type FilterType = "all" | "pending" | "approved";
+
 const TestimonialsEditor = () => {
   const { data: testimonials, isLoading } = useTestimonials();
   const createTestimonial = useCreateTestimonial();
@@ -252,6 +254,7 @@ const TestimonialsEditor = () => {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editedData, setEditedData] = useState<Partial<Testimonial>>({});
   const [isCreating, setIsCreating] = useState(false);
+  const [filter, setFilter] = useState<FilterType>("all");
   const [newTestimonial, setNewTestimonial] = useState<Omit<Testimonial, "id">>({
     category: "",
     quote: "",
@@ -355,14 +358,41 @@ const TestimonialsEditor = () => {
     );
   }
 
+  const filteredTestimonials = testimonials?.filter((t) => {
+    if (filter === "all") return true;
+    return t.status === filter;
+  });
+
+  const pendingCount = testimonials?.filter((t) => t.status === "pending").length || 0;
+
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold">Testimonials ({testimonials?.length || 0})</h2>
-        <Button variant="cta" onClick={() => setIsCreating(true)} disabled={isCreating}>
-          <Plus className="w-4 h-4 mr-2" />
-          Add Testimonial
-        </Button>
+      <div className="flex items-center justify-between flex-wrap gap-4">
+        <div className="flex items-center gap-4">
+          <h2 className="text-xl font-semibold">Testimonials ({testimonials?.length || 0})</h2>
+          {pendingCount > 0 && (
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-yellow-500/20 text-yellow-400 text-sm">
+              <Clock className="w-3 h-3" />
+              {pendingCount} pending
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-3">
+          <Select value={filter} onValueChange={(v) => setFilter(v as FilterType)}>
+            <SelectTrigger className="w-[140px] bg-secondary">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All</SelectItem>
+              <SelectItem value="pending">Pending</SelectItem>
+              <SelectItem value="approved">Approved</SelectItem>
+            </SelectContent>
+          </Select>
+          <Button variant="cta" onClick={() => setIsCreating(true)} disabled={isCreating}>
+            <Plus className="w-4 h-4 mr-2" />
+            Add Testimonial
+          </Button>
+        </div>
       </div>
 
       {isCreating && (
@@ -457,10 +487,10 @@ const TestimonialsEditor = () => {
         onDragEnd={handleDragEnd}
       >
         <SortableContext
-          items={testimonials?.map((t) => t.id) || []}
+          items={filteredTestimonials?.map((t) => t.id) || []}
           strategy={verticalListSortingStrategy}
         >
-          {testimonials?.map((testimonial) => (
+          {filteredTestimonials?.map((testimonial) => (
             <SortableTestimonial
               key={testimonial.id}
               testimonial={testimonial}
