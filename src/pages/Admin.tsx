@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/hooks/useAuth";
 import { useSiteContent, useUpdateSiteContent, SiteContent } from "@/hooks/useSiteContent";
 import { toast } from "@/hooks/use-toast";
-import { Code2, LogOut, Save, ArrowLeft, Loader2, AlertCircle } from "lucide-react";
+import { Code2, LogOut, Save, ArrowLeft, Loader2, AlertCircle, Menu, X } from "lucide-react";
 import TestimonialsEditor from "@/components/admin/TestimonialsEditor";
 import { BeforeAfterEditor } from "@/components/admin/BeforeAfterEditor";
 
@@ -99,6 +99,7 @@ const Admin = () => {
   const navigate = useNavigate();
   const [editedContent, setEditedContent] = useState<Record<string, string>>({});
   const [activeSection, setActiveSection] = useState("hero");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -194,6 +195,11 @@ const Admin = () => {
   // Check if field is a features field (pipe-separated list)
   const isFeaturesField = (key: string) => key.includes("_features");
 
+  const handleSectionSelect = (sectionId: string) => {
+    setActiveSection(sectionId);
+    setSidebarOpen(false);
+  };
+
   if (authLoading || contentLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -224,60 +230,87 @@ const Admin = () => {
     <div className="min-h-screen bg-background">
       {/* Header */}
       <header className="sticky top-0 z-50 bg-card/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            {/* Hamburger menu button */}
+            <button
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="lg:hidden p-2 rounded-lg hover:bg-secondary transition-colors"
+              aria-label="Toggle menu"
+            >
+              {sidebarOpen ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Menu className="w-5 h-5" />
+              )}
+            </button>
             <a href="/" className="flex items-center gap-2">
               <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center">
                 <Code2 className="w-5 h-5 text-primary" />
               </div>
-              <span className="font-display font-bold text-lg">Admin Panel</span>
+              <span className="font-display font-bold text-lg hidden sm:inline">Admin Panel</span>
             </a>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
             <a
               href="/"
-              className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-2"
+              className="text-sm text-muted-foreground hover:text-foreground flex items-center gap-1 sm:gap-2"
             >
               <ArrowLeft className="w-4 h-4" />
-              View Site
+              <span className="hidden sm:inline">View Site</span>
             </a>
             <Button variant="outline" size="sm" onClick={handleLogout}>
-              <LogOut className="w-4 h-4 mr-2" />
-              Logout
+              <LogOut className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Logout</span>
             </Button>
           </div>
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-4 py-8">
-        <div className="flex flex-col lg:flex-row gap-8">
-          {/* Sidebar */}
-          <aside className="lg:w-64 flex-shrink-0">
-            <nav className="sticky top-24 space-y-1">
-              {sections.map((section) => (
-                <button
-                  key={section.id}
-                  onClick={() => setActiveSection(section.id)}
-                  className={`w-full text-left px-4 py-3 rounded-lg transition-colors ${
-                    activeSection === section.id
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  }`}
-                >
-                  {section.label}
-                </button>
-              ))}
-            </nav>
-          </aside>
+      <div className="flex min-h-[calc(100vh-4rem)]">
+        {/* Sidebar - Mobile overlay */}
+        {sidebarOpen && (
+          <div
+            className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+          />
+        )}
 
-          {/* Content Editor */}
-          <main className="flex-1">
-            <div className="flex items-center justify-between mb-6">
-              <h1 className="text-2xl font-display font-bold">
+        {/* Sidebar */}
+        <aside
+          className={`
+            fixed lg:static inset-y-0 left-0 z-40 w-64 bg-card border-r border-border
+            transform transition-transform duration-200 ease-in-out
+            lg:translate-x-0 lg:mt-0 mt-16
+            ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+          `}
+        >
+          <nav className="p-4 space-y-1 h-full overflow-y-auto">
+            {sections.map((section) => (
+              <button
+                key={section.id}
+                onClick={() => handleSectionSelect(section.id)}
+                className={`w-full text-left px-4 py-3 rounded-lg transition-colors text-sm ${
+                  activeSection === section.id
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                {section.label}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        {/* Content Editor */}
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+          <div className="max-w-4xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <h1 className="text-xl sm:text-2xl font-display font-bold">
                 Edit {sections.find((s) => s.id === activeSection)?.label}
               </h1>
               {activeSection !== "testimonials" && activeSection !== "before-after" && (
-                <Button variant="cta" onClick={handleSaveAll}>
+                <Button variant="cta" onClick={handleSaveAll} className="w-full sm:w-auto">
                   <Save className="w-4 h-4 mr-2" />
                   Save All Changes
                 </Button>
@@ -289,18 +322,18 @@ const Admin = () => {
             ) : activeSection === "before-after" ? (
               <BeforeAfterEditor />
             ) : (
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {orderedContent.map((item) => (
                   <div
                     key={item.key}
-                    className="p-6 rounded-xl bg-card border border-border"
+                    className="p-4 sm:p-6 rounded-xl bg-card border border-border"
                   >
-                    <div className="flex items-start justify-between gap-4 mb-4">
-                      <div>
-                        <Label className="text-sm font-semibold">
+                    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-4">
+                      <div className="min-w-0 flex-1">
+                        <Label className="text-sm font-semibold break-words">
                           {item.label || item.key}
                         </Label>
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-xs text-muted-foreground mt-1 break-all">
                           Key: {item.key}
                         </p>
                         {isFeaturesField(item.key) && (
@@ -317,6 +350,7 @@ const Admin = () => {
                           updateContent.isPending ||
                           editedContent[item.key] === item.value
                         }
+                        className="w-full sm:w-auto shrink-0"
                       >
                         <Save className="w-3 h-3 mr-1" />
                         Save
@@ -331,7 +365,7 @@ const Admin = () => {
                             [item.key]: e.target.value,
                           })
                         }
-                        className="bg-secondary border-border min-h-[120px]"
+                        className="bg-secondary border-border min-h-[120px] w-full"
                       />
                     ) : (
                       <Input
@@ -342,15 +376,15 @@ const Admin = () => {
                             [item.key]: e.target.value,
                           })
                         }
-                        className="bg-secondary border-border"
+                        className="bg-secondary border-border w-full"
                       />
                     )}
                   </div>
                 ))}
               </div>
             )}
-          </main>
-        </div>
+          </div>
+        </main>
       </div>
     </div>
   );
