@@ -1,1 +1,4 @@
 project_id = "drxbzrvzhubzffewupqs"
+
+[functions.notify-testimonial]
+verify_jwt = false

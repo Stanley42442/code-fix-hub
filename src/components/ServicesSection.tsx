@@ -68,11 +68,11 @@ const ServicesSection = () => {
         </div>
 
         {/* Services grid */}
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-4 sm:gap-6">
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="group relative p-6 rounded-2xl bg-gradient-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-elevated"
+              className="group relative p-4 sm:p-6 rounded-2xl bg-gradient-card border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-elevated overflow-hidden"
               style={{ animationDelay: `${index * 100}ms` }}
             >
               {/* Icon */}

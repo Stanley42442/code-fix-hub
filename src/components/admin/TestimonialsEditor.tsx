@@ -11,7 +11,7 @@ import {
   Testimonial,
 } from "@/hooks/useTestimonials";
 import { toast } from "@/hooks/use-toast";
-import { Plus, Trash2, Save, Loader2, Monitor, Zap, Shield, Globe, Code, Star, GripVertical } from "lucide-react";
+import { Plus, Trash2, Save, Loader2, Monitor, Zap, Shield, Globe, Code, Star, GripVertical, CheckCircle, Clock } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -56,6 +56,7 @@ interface SortableTestimonialProps {
   onSaveEdit: () => void;
   onDelete: (id: string) => void;
   onEditChange: (data: Partial<Testimonial>) => void;
+  onToggleStatus: (id: string, status: "pending" | "approved") => void;
   isUpdating: boolean;
   isDeleting: boolean;
 }
@@ -69,6 +70,7 @@ const SortableTestimonial = ({
   onSaveEdit,
   onDelete,
   onEditChange,
+  onToggleStatus,
   isUpdating,
   isDeleting,
 }: SortableTestimonialProps) => {
@@ -90,7 +92,7 @@ const SortableTestimonial = ({
   const isEditing = editingId === testimonial.id;
 
   return (
-    <div ref={setNodeRef} style={style} className="p-6 rounded-xl bg-card border border-border">
+    <div ref={setNodeRef} style={style} className={`p-6 rounded-xl bg-card border ${testimonial.status === 'pending' ? 'border-yellow-500/50 bg-yellow-500/5' : 'border-border'}`}>
       {isEditing ? (
         <div className="grid gap-4">
           <div className="grid grid-cols-2 gap-4">
@@ -184,8 +186,35 @@ const SortableTestimonial = ({
                 return <IconComp className="w-5 h-5 text-primary" />;
               })()}
               <span className="font-semibold">{testimonial.category}</span>
+              {testimonial.status === 'pending' && (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-yellow-500/20 text-yellow-400 text-xs">
+                  <Clock className="w-3 h-3" />
+                  Pending
+                </span>
+              )}
             </div>
             <div className="flex gap-2">
+              {testimonial.status === 'pending' && (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => onToggleStatus(testimonial.id, 'approved')}
+                  className="text-green-500 hover:text-green-400 hover:bg-green-500/10"
+                >
+                  <CheckCircle className="w-4 h-4 mr-1" />
+                  Approve
+                </Button>
+              )}
+              {testimonial.status === 'approved' && (
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => onToggleStatus(testimonial.id, 'pending')}
+                  className="text-yellow-500 hover:text-yellow-400"
+                >
+                  Unapprove
+                </Button>
+              )}
               <Button variant="outline" size="sm" onClick={() => onStartEdit(testimonial)}>
                 Edit
               </Button>
@@ -231,6 +260,7 @@ const TestimonialsEditor = () => {
     icon: "Monitor",
     display_order: 0,
     rating: 5,
+    status: "approved",
   });
 
   const sensors = useSensors(
@@ -271,6 +301,15 @@ const TestimonialsEditor = () => {
     }
   };
 
+  const handleToggleStatus = async (id: string, status: "pending" | "approved") => {
+    try {
+      await updateTestimonial.mutateAsync({ id, status });
+      toast({ title: "Updated", description: `Testimonial ${status === 'approved' ? 'approved' : 'set to pending'}.` });
+    } catch (error) {
+      toast({ title: "Error", description: "Failed to update status.", variant: "destructive" });
+    }
+  };
+
   const handleCreate = async () => {
     try {
       const maxOrder = testimonials?.reduce((max, t) => Math.max(max, t.display_order), 0) || 0;
@@ -285,6 +324,7 @@ const TestimonialsEditor = () => {
         icon: "Monitor",
         display_order: 0,
         rating: 5,
+        status: "approved",
       });
     } catch (error) {
       toast({ title: "Error", description: "Failed to create testimonial.", variant: "destructive" });
@@ -431,6 +471,7 @@ const TestimonialsEditor = () => {
               onSaveEdit={handleSaveEdit}
               onDelete={handleDelete}
               onEditChange={setEditedData}
+              onToggleStatus={handleToggleStatus}
               isUpdating={updateTestimonial.isPending}
               isDeleting={deleteTestimonial.isPending}
             />
