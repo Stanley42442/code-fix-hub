@@ -9,6 +9,7 @@ export interface Testimonial {
   author_title: string;
   icon: string;
   display_order: number;
+  rating: number;
 }
 
 export const useTestimonials = () => {

@@ -102,6 +102,7 @@ export type Database = {
           icon: string
           id: string
           quote: string
+          rating: number
           updated_at: string
         }
         Insert: {
@@ -113,6 +114,7 @@ export type Database = {
           icon?: string
           id?: string
           quote: string
+          rating?: number
           updated_at?: string
         }
         Update: {
@@ -124,6 +126,7 @@ export type Database = {
           icon?: string
           id?: string
           quote?: string
+          rating?: number
           updated_at?: string
         }
         Relationships: []
