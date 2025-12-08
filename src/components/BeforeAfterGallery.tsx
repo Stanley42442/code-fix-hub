@@ -45,44 +45,44 @@ export const BeforeAfterGallery = ({ examples }: BeforeAfterGalleryProps) => {
 
   return (
     <>
-      {/* Horizontal Scrollable Gallery */}
+      {/* Horizontal Scrollable Gallery - max 2 visible */}
       <div className="mb-6 -mx-2">
-        <div className="flex gap-3 overflow-x-auto pb-2 px-2 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+        <div className="flex gap-3 overflow-x-auto pb-2 px-2 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent max-w-[calc(140px*2+12px+16px)]">
           {examples.map((example, index) => (
             <div
               key={example.id}
-              className="flex-shrink-0 w-56 p-3 rounded-xl bg-background/50 border border-border/50 cursor-pointer hover:border-primary/50 transition-colors"
+              className="flex-shrink-0 w-[140px] p-2 rounded-xl bg-background/50 border border-border/50 cursor-pointer hover:border-primary/50 transition-colors"
               onClick={() => openLightbox(index)}
             >
               {/* Images row */}
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-1.5 mb-2">
                 <div className="flex-1 min-w-0">
                   <img
                     src={example.before_image || "/placeholder.svg"}
                     alt={`Before: ${example.before_metric}`}
-                    className="w-full h-14 object-cover rounded border border-destructive/20"
+                    className="w-full h-12 object-cover rounded border border-destructive/20"
                   />
                   <div className="mt-1 text-center">
-                    <span className="text-[9px] text-muted-foreground uppercase tracking-wider block truncate">
+                    <span className="text-[8px] text-muted-foreground uppercase tracking-wider block leading-tight break-words">
                       {example.before_label}
                     </span>
-                    <span className="text-[10px] font-semibold text-destructive block truncate" title={example.before_metric || ""}>
+                    <span className="text-[9px] font-semibold text-destructive block leading-tight break-words" title={example.before_metric || ""}>
                       {example.before_metric}
                     </span>
                   </div>
                 </div>
-                <ArrowRight className="w-3 h-3 text-primary shrink-0" />
+                <ArrowRight className="w-2.5 h-2.5 text-primary shrink-0" />
                 <div className="flex-1 min-w-0">
                   <img
                     src={example.after_image || "/placeholder.svg"}
                     alt={`After: ${example.after_metric}`}
-                    className="w-full h-14 object-cover rounded border border-primary/20"
+                    className="w-full h-12 object-cover rounded border border-primary/20"
                   />
                   <div className="mt-1 text-center">
-                    <span className="text-[9px] text-muted-foreground uppercase tracking-wider block truncate">
+                    <span className="text-[8px] text-muted-foreground uppercase tracking-wider block leading-tight break-words">
                       {example.after_label}
                     </span>
-                    <span className="text-[10px] font-semibold text-primary block truncate" title={example.after_metric || ""}>
+                    <span className="text-[9px] font-semibold text-primary block leading-tight break-words" title={example.after_metric || ""}>
                       {example.after_metric}
                     </span>
                   </div>
