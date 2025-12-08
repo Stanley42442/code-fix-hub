@@ -10,6 +10,7 @@ export interface Testimonial {
   icon: string;
   display_order: number;
   rating: number;
+  status: "pending" | "approved";
 }
 
 export const useTestimonials = () => {

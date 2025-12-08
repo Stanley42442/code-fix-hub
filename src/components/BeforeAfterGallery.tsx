@@ -45,13 +45,13 @@ export const BeforeAfterGallery = ({ examples }: BeforeAfterGalleryProps) => {
 
   return (
     <>
-      {/* Horizontal Scrollable Gallery - max 2 visible */}
-      <div className="mb-6 -mx-2">
-        <div className="flex gap-3 overflow-x-auto pb-2 px-2 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent max-w-[calc(140px*2+12px+16px)]">
+      {/* Horizontal Scrollable Gallery - constrained width */}
+      <div className="mb-6 -mx-2 max-w-full overflow-hidden">
+        <div className="flex gap-2 sm:gap-3 overflow-x-auto pb-2 px-2 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
           {examples.map((example, index) => (
             <div
               key={example.id}
-              className="flex-shrink-0 w-[140px] p-2 rounded-xl bg-background/50 border border-border/50 cursor-pointer hover:border-primary/50 transition-colors"
+              className="flex-shrink-0 w-[120px] sm:w-[140px] p-1.5 sm:p-2 rounded-xl bg-background/50 border border-border/50 cursor-pointer hover:border-primary/50 transition-colors"
               onClick={() => openLightbox(index)}
             >
               {/* Images row */}
